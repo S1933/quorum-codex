@@ -1,0 +1,19 @@
+{
+  "name": "@quorum-codex/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "quorum": "dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "quorum": "node dist/main.js"
+  },
+  "dependencies": {
+    "@quorum-codex/core": "workspace:*",
+    "@quorum-codex/provider-adapters": "workspace:*"
+  }
+}

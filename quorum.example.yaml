@@ -1,0 +1,75 @@
+providers:
+  codex:
+    type: codex
+    command: codex
+
+  claude:
+    type: claude-code
+    command: claude
+
+  openrouter:
+    type: openrouter
+    api_key: env:OPENROUTER_API_KEY
+
+  ollama:
+    type: ollama
+    base_url: http://localhost:11434
+
+  aider:
+    type: aider
+    command: aider
+
+models:
+  codex-review:
+    provider: codex
+    model: gpt-5.5
+
+  claude-review:
+    provider: claude
+    model: opus
+
+  router-arch:
+    provider: openrouter
+    model: anthropic/claude-opus-4
+
+  local-fast:
+    provider: ollama
+    model: qwen2.5-coder
+
+  aider-review:
+    provider: aider
+    model: sonnet
+
+personas:
+  paranoid-security:
+    system: |
+      You are an adversarial security reviewer. Report only concrete, exploitable issues.
+
+  principal-engineer:
+    system: |
+      Focus on maintainability, architecture, and long-term correctness.
+
+reviewers:
+  security:
+    model: claude-review
+    persona: paranoid-security
+    weight: 1.4
+
+  architecture:
+    model: router-arch
+    persona: principal-engineer
+    weight: 1.2
+
+  codex:
+    model: codex-review
+    weight: 1
+
+review_pipelines:
+  default:
+    input: git-diff
+    parallel: true
+    concurrency: 3
+    reviewers: [security, architecture, codex]
+    fail_on: high
+    report_path: reports/quorum-review.md
+
